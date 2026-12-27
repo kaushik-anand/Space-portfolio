@@ -1,35 +1,56 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 const Footer = () => {
-  const [visitorCount, setVisitorCount] = useState(0);
-
-  useEffect(() => {
-    // Get the current visitor count from local storage
-    let count = parseInt(localStorage.getItem('visitorCount') || '0', 10);
-
-    // Increment the count
-    count += 1;
-
-    // Update the visitor count in local storage
-    localStorage.setItem('visitorCount', count.toString());
-
-    // Update the state with the new count
-    setVisitorCount(count);
-  }, []);
+  const currentYear = new Date().getFullYear();
 
   return (
-    <div className="w-full h-full bg-transparent text-gray-200 shadow-lg p-[45px]">
-      <div className="mb-[20px] text-[20px] text-center">
-        &copy; All rights reserved | Made with ❤️ by Kaushik Anand | 🇮🇳
-      </div>
-      <div className="flex justify-center items-center mt-5">
-        <div className="bg-gradient-to-r from-pink-500 to-yellow-500 text-white font-bold text-lg py-2 px-4 rounded-full shadow-xl transform transition-all duration-500 hover:scale-105 animate-bounce ">
-          Visitors: {visitorCount}
+    <footer className="w-full bg-[#030014]/90 border-t border-[#7042f8]/20 text-gray-300 px-4 md:px-10 py-10 relative z-[30]">
+      <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+        <p className="text-sm md:text-base text-center md:text-left">
+          &copy; {currentYear} Kaushik Anand. All rights reserved.
+        </p>
+
+        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-5 text-sm">
+          <a href="#about-me" className="hover:text-cyan-300 transition-colors">
+            About
+          </a>
+          <a href="#skills" className="hover:text-cyan-300 transition-colors">
+            Skills
+          </a>
+          <a href="#Experience" className="hover:text-cyan-300 transition-colors">
+            Experience
+          </a>
+          <a href="#Certificates" className="hover:text-cyan-300 transition-colors">
+            Certifications
+          </a>
+          <a href="#myProjects" className="hover:text-cyan-300 transition-colors">
+            Projects
+          </a>
+          <a href="#contact" className="hover:text-cyan-300 transition-colors">
+            Contact
+          </a>
+        </nav>
+
+        <div className="flex items-center gap-4 text-sm">
+          <a
+            href="https://github.com/kaushik-anand"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-cyan-300 transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/kaushik-anand1724/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-cyan-300 transition-colors"
+          >
+            LinkedIn
+          </a>
         </div>
       </div>
-    </div>
+    </footer>
   );
 };
 

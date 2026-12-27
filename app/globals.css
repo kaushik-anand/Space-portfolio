@@ -75,4 +75,11 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 80px;
 }
+
+section[id],
+div[id] {
+  scroll-margin-top: 80px;
+}
+

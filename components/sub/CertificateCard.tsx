@@ -8,34 +8,42 @@ interface Props {
   certificateLink: string;
 }
 
-const CertificateCard = ({ src, title, description, certificateLink }: Props) => {
+const CertificateCard = ({
+  src,
+  title,
+  description,
+  certificateLink,
+}: Props) => {
   return (
-    <div className="certificate-card relative flex flex-col items-center p-4 rounded-lg shadow-lg border border-[#2A0E61] w-[100%] h-[100%] bg-cover bg-center">
-      <div className="relative overflow-hidden rounded-lg w-full h-70">
+    <article className="flex flex-col h-full rounded-xl overflow-hidden shadow-lg border border-[#2A0E61] bg-[#09041d]/80 backdrop-blur-sm transition-transform duration-300 hover:-translate-y-1 hover:border-[#7042f88b]">
+      <div className="relative aspect-video w-full overflow-hidden bg-[#030014] border-b border-[#2A0E61]">
         <Image
           src={src}
           alt={title}
-          width={1000}
-          height={1000}
-          className="w-full h-full object-contain"
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+          className="object-contain p-2"
         />
       </div>
-      <div className="relative mt-4 text-center ">
-        <h1 className="text-2xl font-semibold text-white">{title}</h1>
-        <p className="mt-2 text-white">{description}</p>
+      <div className="flex flex-col flex-1 p-5 text-center">
+        <h3 className="text-lg font-semibold text-white">{title}</h3>
+        <p className="mt-2 text-sm text-gray-300 leading-relaxed flex-1">
+          {description}
+        </p>
         {certificateLink && (
-          <a
-            href={certificateLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-block text-white font-bold py-2 px-4 border border-[#2A0E61] rounded transition duration-300 hover:bg-violet-500"
-            style={{ backgroundColor: 'transparent', zIndex: 30 }}
-          >
-            View Certificate!
-          </a>
+          <div className="mt-5">
+            <a
+              href={certificateLink}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center text-white text-sm font-medium py-2 px-5 bg-[#7042f8]/25 hover:bg-[#7042f8]/45 border border-[#7042f88b] rounded-lg transition-colors"
+            >
+              View Certificate
+            </a>
+          </div>
         )}
       </div>
-    </div>
+    </article>
   );
 };
 
