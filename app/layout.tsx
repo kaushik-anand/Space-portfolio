@@ -6,10 +6,17 @@ import Navbar from "@/components/main/Navbar";
 
 const inter = Inter({ subsets: ["latin"] });
 
+const siteTitle = "Kaushik Anand | Building Havvok";
+const siteDescription =
+  "Kaushik Anand is building Havvok, a D2C streetwear brand from Pune, India. He works across e-commerce, performance marketing, technology and operations.";
+
 export const metadata: Metadata = {
-  title: "Kaushik Anand | Software Engineer & ML Portfolio",
-  description:
-    "Portfolio of Kaushik Anand — software developer experienced in Java, JavaScript, C++, Python, React, Angular, Next.js, and Machine Learning.",
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+  },
 };
 
 export default function RootLayout({

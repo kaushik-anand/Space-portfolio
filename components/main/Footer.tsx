@@ -10,21 +10,27 @@ const Footer = () => {
           &copy; {currentYear} Kaushik Anand. All rights reserved.
         </p>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-5 text-sm">
-          <a href="#about-me" className="hover:text-cyan-300 transition-colors">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap justify-center gap-5 text-sm"
+        >
+          <a href="#about" className="hover:text-cyan-300 transition-colors">
             About
           </a>
-          <a href="#skills" className="hover:text-cyan-300 transition-colors">
-            Skills
+          <a href="#havvok" className="hover:text-cyan-300 transition-colors">
+            Havvok
           </a>
-          <a href="#Experience" className="hover:text-cyan-300 transition-colors">
+          <a
+            href="#experience"
+            className="hover:text-cyan-300 transition-colors"
+          >
             Experience
           </a>
-          <a href="#Certificates" className="hover:text-cyan-300 transition-colors">
-            Certifications
-          </a>
-          <a href="#myProjects" className="hover:text-cyan-300 transition-colors">
+          <a href="#projects" className="hover:text-cyan-300 transition-colors">
             Projects
+          </a>
+          <a href="#press" className="hover:text-cyan-300 transition-colors">
+            Press
           </a>
           <a href="#contact" className="hover:text-cyan-300 transition-colors">
             Contact

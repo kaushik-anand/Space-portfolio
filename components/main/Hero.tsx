@@ -5,7 +5,7 @@ const Hero = () => {
   return (
     <section
       className="relative flex flex-col min-h-[90vh] w-full overflow-hidden"
-      id="about-me"
+      id="hero"
     >
       <video
         autoPlay
