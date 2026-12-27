@@ -5,11 +5,11 @@ import Image from "next/image";
 import React, { useState } from "react";
 
 const navLinks = [
-  { href: "#about-me", label: "About me" },
-  { href: "#skills", label: "Skills" },
-  { href: "#Experience", label: "Experience" },
-  { href: "#Certificates", label: "Certifications" },
-  { href: "#myProjects", label: "Projects" },
+  { href: "#about", label: "About" },
+  { href: "#havvok", label: "Havvok" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#press", label: "Press" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -28,7 +28,7 @@ const Navbar = () => {
     <header className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#030014]/85 backdrop-blur-md z-50 px-4 md:px-10 border-b border-[#7042f8]/20">
       <div className="w-full h-full max-w-7xl flex flex-row items-center justify-between m-auto">
         <a
-          href="#about-me"
+          href="#hero"
           onClick={handleLinkClick}
           className="flex flex-row items-center gap-2.5 shrink-0"
         >
