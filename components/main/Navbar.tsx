@@ -4,98 +4,144 @@ import { Socials } from "@/constants/index";
 import Image from "next/image";
 import React, { useState } from "react";
 
+const navLinks = [
+  { href: "#about-me", label: "About me" },
+  { href: "#skills", label: "Skills" },
+  { href: "#Experience", label: "Experience" },
+  { href: "#Certificates", label: "Certifications" },
+  { href: "#myProjects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+];
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleMenuToggle = () => {
-    setIsMenuOpen(!isMenuOpen);
+    setIsMenuOpen((prev) => !prev);
+  };
+
+  const handleLinkClick = () => {
+    setIsMenuOpen(false);
   };
 
   return (
-    <div className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#03001417] backdrop-blur-md z-50 px-4 md:px-10">
-      <div className="w-full h-full flex flex-row items-center justify-between m-auto">
-        <a href="#about-me" className="h-auto w-auto flex flex-row items-center">
-          <Image
-            src="/kaushiklogo.png"
-            alt="logo"
-            width={50}
-            height={50}
-            className="cursor-pointer hover:animate-slowspin md:w-[100px] md:h-[100px]"
-          />
-          <span className="font-bold ml-2 md:ml-[10px] hidden md:block text-gray-300">
-            {/* Add text here if needed */}
+    <header className="w-full h-[65px] fixed top-0 shadow-lg shadow-[#2A0E61]/50 bg-[#030014]/85 backdrop-blur-md z-50 px-4 md:px-10 border-b border-[#7042f8]/20">
+      <div className="w-full h-full max-w-7xl flex flex-row items-center justify-between m-auto">
+        <a
+          href="#about-me"
+          onClick={handleLinkClick}
+          className="flex flex-row items-center gap-2.5 shrink-0"
+        >
+          <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-gradient-to-br from-purple-600 to-cyan-500 text-white font-bold text-sm tracking-tight shadow-md shadow-purple-900/40 border border-white/15">
+            KA
+          </span>
+          <span className="font-semibold text-sm md:text-base text-gray-100 whitespace-nowrap">
+            Kaushik Anand
           </span>
         </a>
 
-        <div className="hidden md:flex w-[800px] h-full flex-row items-center justify-between md:mr-20">
-          <div className="flex items-center justify-between w-full h-auto border border-[#7042f861] bg-[#0300145e] mr-[15px] px-[20px] py-[10px] rounded-full text-gray-200">
-            <a href="#about-me" className="cursor-pointer">About me</a>
-            <a href="#skills" className="cursor-pointer">Skills</a>
-            <a href="#Experience" className="cursor-pointer">My Experience</a>
-            <a href="#Certificates" className="cursor-pointer">Certifications</a>
-            <a href="#myProjects" className="cursor-pointer">Projects</a>
-            <a href="#contact" className="cursor-pointer">Contact Me 📞</a>
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center"
+        >
+          <div className="flex items-center justify-between gap-6 border border-[#7042f861] bg-[#030014]/80 px-6 py-2 rounded-full text-sm text-gray-200">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="cursor-pointer hover:text-cyan-300 transition-colors whitespace-nowrap"
+              >
+                {link.label}
+              </a>
+            ))}
           </div>
-        </div>
+        </nav>
 
-        <div className="flex flex-row gap-5">
-          {Socials.map((social) => (
-            <a
-              href={social.URL}
-              key={social.name}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <Image
-                src={social.src}
-                alt={social.name}
-                width={24}
-                height={24}
-              />
-            </a>
-          ))}
-        </div>
+        <div className="flex flex-row items-center gap-4">
+          <div className="flex flex-row items-center gap-3.5">
+            {Socials.map((social) => (
+              <a
+                href={social.URL}
+                key={social.name}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.name}
+                className="hover:opacity-80 transition-opacity"
+              >
+                <Image
+                  src={social.src}
+                  alt={social.name}
+                  width={22}
+                  height={22}
+                  className={social.invert ? "brightness-0 invert" : ""}
+                />
+              </a>
+            ))}
+          </div>
 
-        {/* Mobile Menu */}
-        <div className="md:hidden flex flex-row items-center">
           <button
             id="menu-button"
-            className="text-gray-300 focus:outline-none z-[30]"
+            type="button"
+            aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-menu"
+            className="md:hidden text-gray-200 hover:text-white focus:outline-none p-1"
             onClick={handleMenuToggle}
           >
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16m-7 6h7"
-              ></path>
-            </svg>
+            {isMenuOpen ? (
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            ) : (
+              <svg
+                className="w-6 h-6"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M4 6h16M4 12h16m-7 6h7"
+                />
+              </svg>
+            )}
           </button>
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
       {isMenuOpen && (
-        <div
+        <nav
           id="mobile-menu"
-          className="fixed top-[65px] left-0 w-full bg-transparent p-4 rounded-lg shadow-lg text-white flex flex-col items-center"
+          aria-label="Mobile navigation"
+          className="md:hidden fixed top-[65px] left-0 w-full bg-[#030014]/95 backdrop-blur-lg border-b border-[#7042f8]/30 px-6 py-4 shadow-2xl shadow-black/60 text-gray-100 flex flex-col items-center gap-2 z-50"
         >
-          <a href="#about-me" className="cursor-pointer py-2">About me</a>
-          <a href="#skills" className="cursor-pointer py-2">Skills</a>
-          <a href="#Experience" className="cursor-pointer py-2">My Experience</a>
-          <a href="#Certificates" className="cursor-pointer py-2">Certifications</a>
-          <a href="#myProjects" className="cursor-pointer py-2">Projects</a>
-          <a href="#contact" className="cursor-pointer py-2">Contact Me 📞</a>
-        </div>
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={handleLinkClick}
+              className="w-full max-w-xs text-center cursor-pointer py-2.5 rounded-lg hover:bg-[#7042f8]/20 transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
       )}
-    </div>
+    </header>
   );
 };
 
